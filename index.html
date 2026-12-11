@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electro L&amp;G | Tienda Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+<style>
+:root{--c:#14523f;--red:#c8202f;--ink:#17211d;--soft:#f2f5f3;--line:#dde4e0}
+*{box-sizing:border-box}body{margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+.b{background:var(--c);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;display:inline-block;transition:transform .15s}.b:active{transform:scale(.96)}.b:disabled{opacity:.4}.g{background:var(--soft);color:var(--ink)}
+#aviso{background:var(--red);color:#fff;text-align:center;padding:6px;font-size:.9rem}#aviso:empty{display:none}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.w{max-width:1160px;margin:auto;padding:0 18px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header .row{padding-top:10px;padding-bottom:10px}#logo{height:48px;max-width:170px;object-fit:contain}#marca{font-size:1.4rem;font-weight:800;color:var(--c)}
+#luces{display:flex;justify-content:space-around;border-top:2px solid #35594a;height:12px}#luces i{width:7px;height:11px;border-radius:50%;background:var(--red);animation:luz 1.8s infinite}#luces i:nth-child(3n){background:#f2b63d;animation-delay:.6s}#luces i:nth-child(3n+1){background:#1f9d6a;animation-delay:1.2s}
+@keyframes luz{50%{opacity:.25}}
+#car{position:relative;overflow:hidden;border-radius:18px;margin-top:18px;touch-action:pan-y}#pista{display:flex;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.s{min-width:100%;height:clamp(230px,38vw,430px);position:relative;color:#fff;background:var(--c) center/cover;display:flex;align-items:flex-end;text-decoration:none}.s:nth-child(even){background-color:var(--red)}
+.s div{width:100%;padding:60px 28px 38px;background:linear-gradient(transparent,#0009)}.s h2{font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.05;margin:0 0 6px;font-weight:800}.s p{margin:0 0 12px}.s span{background:#fff;color:var(--ink);padding:8px 16px;border-radius:8px;font-weight:600}
+.s.on div>*{animation:sube .7s backwards}.s.on p{animation-delay:.15s}
+#puntos{position:absolute;bottom:12px;right:16px;display:flex;gap:6px}#puntos button{width:9px;height:9px;padding:0;border-radius:9px;background:#fff8;transition:width .3s}#puntos .on{width:26px;background:#fff}
+#cats{display:flex;gap:6px;overflow-x:auto;margin:26px 0 18px;position:relative}#cats button{white-space:nowrap;padding:10px 16px;font-weight:600;border-bottom:3px solid transparent;transition:.25s}#cats .on{border-color:var(--red);color:var(--c)}
+#cats.mosaico button{min-width:120px;height:90px;border-radius:14px;background:var(--c) center/cover;color:#fff;text-shadow:0 1px 5px #000;border-width:4px}
+.grid{display:grid;gap:26px 16px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.p{text-align:left;padding:0}.in .p{animation:sube .55s backwards;animation-delay:calc(var(--i)*60ms)}
+.f{aspect-ratio:1;background:var(--soft);border-radius:14px;overflow:hidden}.f img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.p:hover img{transform:scale(1.07)}
+.p b{display:block;font-size:1.2rem}.p small{color:var(--red)}
+@keyframes sube{from{opacity:0;transform:translateY(22px)}}
+dialog{border:0;border-radius:18px;padding:22px;width:min(560px,94vw);max-height:90vh;color:var(--ink)}dialog[open]{animation:sube .35s}dialog::backdrop{background:#0b1a1399}
+#cart{margin:0 0 0 auto;height:100%;max-height:100%;border-radius:18px 0 0 18px}#cart[open]{animation:lado .35s}@keyframes lado{from{transform:translateX(100%)}}
+#adm{width:min(860px,96vw);height:90vh}
+input:not([type=checkbox]),select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0 10px;background:#fff}
+.it{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.it>span{flex:1}.it img{width:46px;height:46px;object-fit:cover;border-radius:8px}.it button{padding:6px 9px;background:var(--soft);border-radius:7px}
+nav button{padding:8px 10px;font-weight:600}nav .on{color:var(--red)}
+#n{background:var(--red);color:#fff;border-radius:20px;padding:0 7px;margin-left:5px;display:inline-block}.pop{animation:pop .45s}@keyframes pop{50%{transform:scale(1.7)}}
+footer{margin-top:60px;background:var(--soft);padding:30px 0 90px;text-align:center}
+#wa{position:fixed;left:16px;bottom:16px;background:#1fa855}#dot{position:fixed;right:8px;bottom:8px;width:22px;height:22px;border-radius:50%;background:var(--c);opacity:.08}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;z-index:20}#toast:empty{display:none}
+#intro{position:fixed;inset:0;z-index:30;background:var(--c);color:#fff;display:grid;place-items:center;font-size:2.2rem;font-weight:800;transition:transform .7s cubic-bezier(.7,0,.2,1)}#intro span{animation:sube .6s}#intro.fuera{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro"><span>Electro L&amp;G</span></div>
+<div id="aviso"></div>
+<header><div class="w row">
+ <a href="#" id="inicio" style="text-decoration:none"><img id="logo" alt="" hidden><span id="marca">Electro L&amp;G</span></a>
+ <nav><button onclick="info('nosotros','Quiénes somos')">Quiénes somos</button><button onclick="info('comprar','Cómo comprar')">Cómo comprar</button><button onclick="verCarrito()">Carrito<span id="n">0</span></button></nav>
+</div><div id="luces"></div></header>
+<main class="w"><section id="car"><div id="pista"></div><div id="puntos"></div></section><div id="cats"></div><div id="lista">Cargando catálogo…</div></main>
+<footer id="pie"></footer>
+<a id="wa" class="b" target="_blank" rel="noopener">WhatsApp</a><button id="dot" aria-label="Administrar" onclick="entrar()"></button>
+<dialog id="det"></dialog><dialog id="cart"></dialog><dialog id="adm"></dialog><dialog id="frm"></dialog><div id="toast" role="status"></div>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyCJI7RSjcJU0Ipvw7ZlKo-GMpAyDGkcgKQ",authDomain:"gaby-creations.firebaseapp.com",databaseURL:"https://gaby-creations-default-rtdb.firebaseio.com",projectId:"gaby-creations",appId:"1:775285506565:web:8810e1d518fbaf62ead26c"});
+const db=firebase.database(),auth=firebase.auth(),$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const BASE={nombre:'Electro L&G',whatsapp:'59899968118',aviso:'Felices fiestas: mirá nuestras ofertas navideñas',vista:'pestanas',luces:'si',segundos:5,color:'#14523f',nosotros:'¡Hola! Somos Lucas y Gabriela, madre e hijo. Estamos en Santa Ana, Colonia, y ofrecemos tecnología y productos personalizados con atención directa.',comprar:'1. Elegí tus productos.\n2. Agregalos al carrito.\n3. Enviá el pedido por WhatsApp para coordinar pago y envío.'};
+const DEMO={a:{titulo:'Ofertas de Navidad',texto:'Regalos para toda la familia',boton:'Ver productos',link:'#lista',orden:1},b:{titulo:'Productos personalizados',texto:'Pedí el tuyo antes de las fiestas',boton:'Consultar',link:'https://wa.me/59899968118',orden:2}};
+let T={},P={},O={},C={...BASE},cat='',tab='Productos',slide=0,reloj,firmaCar,cart={};
+try{cart=JSON.parse(localStorage.getItem('carrito'))||{}}catch(e){}
+const orden=o=>Object.entries(o||{}).sort((a,b)=>(a[1].orden||0)-(b[1].orden||0));
+const cats=()=>orden(T.categorias),slides=()=>orden(T.carruselListo?T.carrusel:DEMO),foto=p=>(p.imgs||[])[0]||'';
+function toast(m){const t=$('toast');([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(t);t.textContent=m;clearTimeout(t.x);t.x=setTimeout(()=>t.textContent='',3000)}
+const fallo=e=>toast('No se pudo guardar: '+e.message);
+const abrir=(id,h)=>{const d=$(id);d.innerHTML=h;if(!d.open)d.showModal()};
+const cerrar='<button class="b g" onclick="this.closest(\'dialog\').close()">Cerrar</button>';
+const listo=()=>$('intro').classList.add('fuera');setTimeout(listo,3000);
+$('luces').innerHTML='<i></i>'.repeat(24);
+
+db.ref('tienda').on('value',s=>{T=s.val()||{};C={...BASE,...T.config};tienda();render();admin()},e=>{listo();toast(e.message)});
+db.ref('productos').on('value',s=>{P=s.val()||{};render(true);admin();contar();setTimeout(listo,500)},e=>{listo();$('lista').textContent='No se pudo cargar: '+e.message});
+
+function tienda(){
+ document.documentElement.style.setProperty('--c',C.color);
+ $('aviso').textContent=C.aviso;$('marca').textContent=C.nombre;$('logo').hidden=!T.logo;$('marca').hidden=!!T.logo;if(T.logo)$('logo').src=T.logo;
+ $('luces').hidden=C.luces!=='si';$('wa').href='https://wa.me/'+C.whatsapp;$('pie').textContent=C.nombre+', Santa Ana, Colonia';
+ const f=JSON.stringify([slides(),C.segundos]);if(f===firmaCar)return;firmaCar=f;
+ const S=slides();$('car').hidden=!S.length;
+ $('pista').innerHTML=S.map(([,x])=>{const l=/^(https?:|#)/.test(x.link)?x.link:'#lista';return `<a class="s" href="${esc(l)}" ${l[0]=='#'?'':'target="_blank" rel="noopener"'} style="${x.img?`background-image:url('${esc(x.img)}')`:''}"><div><h2>${esc(x.titulo)}</h2><p>${esc(x.texto)}</p>${x.boton?`<span>${esc(x.boton)}</span>`:''}</div></a>`}).join('');
+ $('puntos').innerHTML=S.map((_,i)=>`<button aria-label="Oferta ${i+1}" onclick="ir(${i})"></button>`).join('');ir(0);
+}
+function ir(i){const n=$('pista').children.length;if(!n)return;slide=(i+n)%n;$('pista').style.transform=`translateX(-${slide*100}%)`;
+ [...$('pista').children].forEach((e,k)=>e.classList.toggle('on',k==slide));[...$('puntos').children].forEach((e,k)=>e.classList.toggle('on',k==slide));
+ clearTimeout(reloj);reloj=setTimeout(()=>ir(slide+1),Math.max(2,C.segundos)*1000)}
+let x0=null;$('car').onpointerdown=e=>x0=e.clientX;$('car').onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)ir(slide+(e.clientX<x0?1:-1));x0=null};
+$('pista').ondragstart=e=>e.preventDefault();
+
+const card=([k,p],i)=>`<button class="p" style="--i:${Math.min(i,12)}" onclick="detalle('${k}')"><div class="f"><img src="${esc(foto(p))}" alt="" loading="lazy"></div>${esc(p.nombre)}<b>$${+p.precio}</b>${p.stock>0?(p.stock<=3?`<small>Quedan ${+p.stock}</small>`:''):'<small>Sin stock</small>'}</button>`;
+const grilla=l=>`<div class="grid">${l.map(card).join('')}</div>`;
+function render(quieto){
+ const L=cats(),all=Object.entries(P),de=id=>all.filter(([,p])=>p.categoria===id),otros=all.filter(([,p])=>!(T.categorias||{})[p.categoria]);
+ if(cat&&!(T.categorias||{})[cat])cat='';
+ const bar=$('cats');bar.className=C.vista;
+ bar.innerHTML=L.length&&C.vista!=='secciones'?[['',{nombre:'Todo'}],...L].map(([k,c])=>`<button class="${k===cat?'on':''}" style="${c.img?`background-image:url('${esc(c.img)}')`:''}" onclick="elegir('${k}')">${esc(c.nombre)}</button>`).join(''):'';
+ const el=$('lista');el.className=quieto?'':'in';
+ if(!all.length)el.textContent='Pronto vas a ver productos acá.';
+ else if(cat&&C.vista!=='secciones')el.innerHTML=de(cat).length?grilla(de(cat)):'Todavía no hay productos en esta categoría.';
+ else if(L.length)el.innerHTML=[...L.map(([k,c])=>[k,c.nombre,de(k)]),['','Otros',otros]].filter(s=>s[2].length).map(s=>`<h2 id="cat-${s[0]}">${esc(s[1])}</h2>${grilla(s[2])}`).join('');
+ else el.innerHTML=grilla(all);
+}
+function elegir(k){cat=k;render()}
+
+function detalle(k){const p=P[k];if(!p)return;const max=p.stock-(cart[k]||0);
+ abrir('det',`<div class="f"><img id="big" src="${esc(foto(p))}" alt=""></div><div style="display:flex;gap:6px;margin-top:8px">${(p.imgs||[]).length>1?p.imgs.map(u=>`<img src="${esc(u)}" width="56" height="56" style="object-fit:cover" onclick="$('big').src=this.src">`).join(''):''}</div><h2>${esc(p.nombre)}</h2><h2>$${+p.precio}</h2><p style="white-space:pre-line">${esc(p.desc)}</p><p>Stock: ${+p.stock}</p>${max>0?`<input id="cant" type="number" min="1" max="${max}" value="1"><button class="b" onclick="agregar('${k}',${max})">Agregar al carrito</button>`:'<button class="b" disabled>Sin más stock</button>'} ${cerrar}`)}
+function agregar(k,max){const q=Math.min(max,Math.max(1,parseInt($('cant').value)||1));cart[k]=(cart[k]||0)+q;contar();$('det').close();toast('Agregado al carrito');$('n').classList.remove('pop');void $('n').offsetWidth;$('n').classList.add('pop')}
+function contar(){for(const k in cart){const q=Math.min(cart[k],P[k]?.stock||0);if(Object.keys(P).length){if(q>0)cart[k]=q;else delete cart[k]}}
+ $('n').textContent=Object.values(cart).reduce((a,b)=>a+b,0);try{localStorage.setItem('carrito',JSON.stringify(cart))}catch(e){}}
+const items=()=>Object.entries(cart).filter(([k])=>P[k]).map(([id,cantidad])=>({id,cantidad,nombre:P[id].nombre,precio:+P[id].precio}));
+const total=l=>l.reduce((a,i)=>a+i.precio*i.cantidad,0);
+function verCarrito(){const l=items();abrir('cart',`<h2>Tu pedido</h2>${l.map(i=>`<div class="it"><span>${esc(i.nombre)} x${i.cantidad}</span>$${i.precio*i.cantidad}<button onclick="delete cart['${i.id}'];contar();verCarrito()">Quitar</button></div>`).join('')||'<p>El carrito está vacío.</p>'}<h3>Total: $${total(l)}</h3>${l.length?'<button class="b" id="fin" onclick="finalizar()">Finalizar por WhatsApp</button> ':''}${cerrar}`)}
+async function finalizar(){const l=items();if(!l.length)return;$('fin').disabled=true;const w=window.open('','_blank');
+ const u={};l.forEach(i=>u[`productos/${i.id}/stock`]=firebase.database.ServerValue.increment(-i.cantidad));
+ u['pedidos/'+db.ref('pedidos').push().key]={fecha:Date.now(),total:total(l),items:l,estado:'enviado'};
+ try{await db.ref().update(u)}catch(e){w?.close();$('fin').disabled=false;return toast('No se pudo reservar el stock. Revisá las cantidades.')}
+ const url=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent(`¡Hola ${C.nombre}! Pedido:\n`+l.map(i=>`- ${i.nombre} (x${i.cantidad}) $${i.precio*i.cantidad}`).join('\n')+`\nTotal: $${total(l)}`);
+ cart={};contar();if(w)w.location=url;
+ abrir('cart',`<h2>Pedido listo</h2><p>Falta enviar el mensaje en WhatsApp.</p><a class="b" href="${esc(url)}" target="_blank">Abrir WhatsApp</a> ${cerrar}`)}
+function info(k,t){abrir('det',`<h2>${t}</h2><p style="white-space:pre-line">${esc(C[k])}</p>${cerrar}`)}
+
+// Formulario único para todo el panel. Campo: [clave, etiqueta, tipo, opciones]
+function form(titulo,campos,v,guardar){
+ abrir('frm',`<h2>${titulo}</h2>${campos.map(([k,l,t='text',o])=>`<label>${l}${t=='area'?`<textarea id="f-${k}" rows="4">${esc(v[k])}</textarea>`:t=='sel'?`<select id="f-${k}">${o.map(([a,b])=>`<option value="${esc(a)}" ${a==v[k]?'selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="f-${k}" type="${t=='files'?'file':t}" ${t=='file'?'accept="image/*"':t=='files'?'accept="image/*" multiple':`value="${esc(v[k])}"`}>`}</label>`).join('')}<button class="b" id="ok">Guardar</button> ${cerrar}`);
+ $('ok').onclick=async()=>{$('ok').disabled=true;try{const r={};for(const [k,,t] of campos){const e=$('f-'+k);
+   if(t=='file'){if(e.files[0])r[k]=await subir(e.files[0])}else if(t=='files'){if(e.files.length)r[k]=await Promise.all([...e.files].map(subir))}else r[k]=t=='number'?Math.max(0,+e.value||0):e.value.trim()}
+  if(await guardar(r)!==false){$('frm').close();toast('Guardado')}}catch(e){fallo(e)}if($('ok'))$('ok').disabled=false}}
+async function subir(f){const d=new FormData();d.append('file',f);d.append('upload_preset','fotosfotos');const r=await(await fetch('https://api.cloudinary.com/v1_1/dbhqmddxv/image/upload',{method:'POST',body:d})).json();if(!r.secure_url)throw Error('no se subió la imagen');return r.secure_url}
+
+function entrar(){if(auth.currentUser)return admin(true);
+ form('Ingresar',[['m','Correo','email'],['c','Contraseña','password']],{},async r=>{await auth.signInWithEmailAndPassword(r.m,r.c);setTimeout(()=>admin(true))})}
+const botones=(f,k)=>`<button onclick="${f}('${k}')">Editar</button><button onclick="borrar('${f}','${k}')">Borrar</button>`;
+const flechas=(n,k)=>`<button aria-label="Subir" onclick="mover('${n}','${k}',-1)">↑</button><button aria-label="Bajar" onclick="mover('${n}','${k}',1)">↓</button>`;
+const fila=(img,txt,b)=>`<div class="it">${img?`<img src="${esc(img)}" alt="">`:''}<span>${txt}</span>${b}</div>`;
+function admin(forzar){if(!auth.currentUser||(!forzar&&!$('adm').open))return;
+ const h={
+ Productos:()=>`<button class="b" onclick="prod()">Agregar producto</button>`+Object.entries(P).map(([k,p])=>fila(foto(p),`${esc(p.nombre)}<br>$${+p.precio}, stock ${+p.stock}`,botones('prod',k))).join(''),
+ 'Categorías':()=>`<button class="b" onclick="categoria()">Crear categoría</button>`+cats().map(([k,c])=>fila(c.img,esc(c.nombre),flechas('categorias',k)+botones('categoria',k))).join(''),
+ Carrusel:()=>`<button class="b" onclick="oferta()">Agregar imagen u oferta</button>`+slides().map(([k,x])=>fila(x.img,esc(x.titulo||'(sin título)'),flechas('carrusel',k)+botones('oferta',k))).join(''),
+ Pedidos:()=>Object.entries(O).reverse().map(([k,o])=>fila('',`${new Date(o.fecha).toLocaleString('es-UY')} ($${+o.total}) ${esc(o.estado)}<br>${(o.items||[]).map(i=>esc(i.nombre)+' x'+ +i.cantidad).join(', ')}`,o.estado=='cancelado'?'':`<button onclick="anular('${k}')">Cancelar y devolver stock</button>`)).join('')||'<p>Sin pedidos todavía.</p>',
+ Ajustes:()=>`<p><button class="b" onclick="ajustes()">Textos, color y diseño</button> <button class="b g" onclick="logo()">Cambiar logo</button> <button class="b g" onclick="auth.signOut();$('adm').close()">Cerrar sesión</button></p>`};
+ abrir('adm',`<div class="row"><h2>Panel</h2>${cerrar}</div><nav>${Object.keys(h).map(t=>`<button class="${t==tab?'on':''}" onclick="tab='${t}';admin()">${t}</button>`).join('')}</nav>${h[tab]()}`)}
+auth.onAuthStateChanged(u=>{db.ref('pedidos').off();if(u)db.ref('pedidos').limitToLast(50).on('value',s=>{O=s.val()||{};admin()},fallo)});
+
+function prod(k){const p=P[k]||{};form(k?'Editar producto':'Nuevo producto',[['nombre','Nombre'],['precio','Precio','number'],['stock','Stock','number'],['categoria','Categoría','sel',[['','Sin categoría'],...cats().map(([i,c])=>[i,c.nombre])]],['desc','Descripción','area'],['imgs','Fotos (si elegís nuevas, reemplazan las anteriores)','files']],p,async r=>{
+ if(!r.nombre||!(r.imgs||p.imgs)){toast('Falta el nombre o la foto');return false}await db.ref('productos/'+(k||db.ref('productos').push().key)).update(r)})}
+const nuevo=n=>db.ref('tienda/'+n).push().key,ultimo=l=>Math.max(0,...l.map(x=>x[1].orden||0))+1;
+function categoria(k){const c=(T.categorias||{})[k]||{orden:ultimo(cats())};form('Categoría',[['nombre','Nombre'],['img','Imagen (para la vista mosaico)','file']],c,async r=>{if(!r.nombre)return false;await db.ref('tienda/categorias/'+(k||nuevo('categorias'))).update({orden:c.orden,...r})})}
+async function sembrar(){if(!T.carruselListo)await db.ref('tienda').update({carrusel:DEMO,carruselListo:true})}
+function oferta(k){const x=Object.fromEntries(slides())[k]||{orden:ultimo(slides()),link:'#lista'};
+ const dest=[['#lista','Catálogo'],...cats().map(([i,c])=>['#cat:'+i,'Categoría: '+c.nombre]),...Object.entries(P).map(([i,p])=>['#prod:'+i,'Producto: '+p.nombre])];
+ const propio=/^http/.test(x.link);
+ form('Oferta del carrusel',[['img','Imagen','file'],['titulo','Título'],['texto','Texto'],['boton','Texto del botón'],['link','Al tocar, ir a','sel',dest],['url','O un enlace web (https://…)','url']],{...x,url:propio?x.link:''},async r=>{
+ if(r.url)r.link=r.url;delete r.url;await sembrar();await db.ref('tienda/carrusel/'+(k||nuevo('carrusel'))).update({orden:x.orden,...r})})}
+async function borrar(f,k){if(!confirm('¿Borrar? No se puede deshacer.'))return;try{if(f=='oferta')await sembrar();await db.ref(f=='prod'?'productos/'+k:`tienda/${f=='oferta'?'carrusel':'categorias'}/${k}`).remove()}catch(e){fallo(e)}}
+async function mover(n,k,d){try{if(n=='carrusel')await sembrar();const l=n=='carrusel'?slides():cats(),i=l.findIndex(x=>x[0]==k),j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];const u={};l.forEach((x,o)=>u[x[0]+'/orden']=o+1);await db.ref('tienda/'+n).update(u)}catch(e){fallo(e)}}
+function ajustes(){form('Ajustes',[['nombre','Nombre de la tienda'],['whatsapp','WhatsApp (con 598, solo números)'],['aviso','Franja de arriba (vacío para ocultar)'],['color','Color principal','color'],['vista','Cómo se ven las categorías','sel',[['pestanas','Pestañas'],['secciones','Secciones una debajo de otra'],['mosaico','Mosaico con imágenes']]],['luces','Luces navideñas','sel',[['si','Encendidas'],['no','Apagadas']]],['segundos','Segundos por oferta','number'],['nosotros','Quiénes somos','area'],['comprar','Cómo comprar','area']],C,r=>db.ref('tienda/config').set(r))}
+function logo(){form('Logo',[['l','Imagen','file']],{},async r=>{if(r.l)await db.ref('tienda/logo').set(r.l)})}
+async function anular(k){if(!confirm('¿Cancelar el pedido y devolver el stock?'))return;const u={[`pedidos/${k}/estado`]:'cancelado'};O[k].items.forEach(i=>{if(P[i.id])u[`productos/${i.id}/stock`]=firebase.database.ServerValue.increment(+i.cantidad)});try{await db.ref().update(u)}catch(e){fallo(e)}}
+
+// Enlaces internos del carrusel
+addEventListener('click',e=>{const a=e.target.closest('a.s,#inicio');if(!a)return;const h=a.getAttribute('href');if(h[0]!='#')return;e.preventDefault();
+ const [t,id]=h.slice(1).split(':');if(t=='prod')return detalle(id);if(t=='cat'){elegir(id);return ($('cat-'+id)||$('cats')).scrollIntoView({behavior:'smooth',block:'center'})}
+ if(t)$('lista').scrollIntoView({behavior:'smooth'});else{elegir('');scrollTo({top:0,behavior:'smooth'})}});
+</script>
+</body>
+</html>
